@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form onsubmit="showData(event)">
+
+        Student Name:
+        <input type="text" id="name" required>
+        <br><br>
+
+        Age:
+        <input type="number" id="age" required>
+        <br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        Course:
+        <input type="text" id="course" required>
+        <br><br>
+
+        Student Habit:
+        <input type="text" id="habit" required>
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Clear">
+
+    </form>
+
+    <script>
+
+        function showData(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            ).value;
+            let course = document.getElementById("course").value;
+            let habit = document.getElementById("habit").value;
+
+            let data = {
+                name: name,
+                age: age,
+                gender: gender,
+                course: course,
+                habit: habit
+            };
+
+            localStorage.setItem("student", JSON.stringify(data));
+
+            window.location.href = "result.html";
+
+        }
+
+    </script>
+
+</body>
+</html>
